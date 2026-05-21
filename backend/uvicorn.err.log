@@ -1,0 +1,68 @@
+INFO:     Started server process [20272]
+INFO:     Waiting for application startup.
+2026-05-20 12:29:07,177 INFO raghybrid Hybrid RAG platform started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+2026-05-20 12:29:31,030 INFO chromadb.telemetry.product.posthog Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2026-05-20 12:29:31,197 ERROR chromadb.telemetry.product.posthog Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-05-20 12:29:31,199 ERROR chromadb.telemetry.product.posthog Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-05-20 12:29:31,426 ERROR chromadb.telemetry.product.posthog Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-05-20 12:29:31,427 ERROR chromadb.telemetry.product.posthog Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-05-20 12:29:32,001 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-05-20 12:29:32,001 INFO openai._base_client Retrying request to /embeddings in 0.447388 seconds
+2026-05-20 12:29:32,619 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-05-20 12:29:32,620 INFO openai._base_client Retrying request to /embeddings in 0.835169 seconds
+2026-05-20 12:29:33,715 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-05-20 12:29:33,742 ERROR asyncio Task exception was never retrieved
+future: <Task finished name='Task-34' coro=<ingest_in_background() done, defined at c:\Users\Rajesh Yuvaraja\raghybrid\backend\app\api\documents.py:16> exception=RateLimitError("Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}")>
+Traceback (most recent call last):
+  File "c:\Users\Rajesh Yuvaraja\raghybrid\backend\app\api\documents.py", line 20, in ingest_in_background
+    await IngestionService().ingest_document(session, document)
+  File "c:\Users\Rajesh Yuvaraja\raghybrid\backend\app\services\ingestion.py", line 48, in ingest_document
+    embeddings = await self.embeddings.embed_texts([chunk.content for chunk in chunks]) if chunks else []
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Rajesh Yuvaraja\raghybrid\backend\app\rag\embeddings.py", line 17, in embed_texts
+    response = await self.client.embeddings.create(model=self.settings.openai_embedding_model, input=texts)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rajesh Yuvaraja\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\resources\embeddings.py", line 236, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+    )
+    ^
+  File "C:\Users\Rajesh Yuvaraja\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1843, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rajesh Yuvaraja\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1537, in request
+    return await self._request(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Rajesh Yuvaraja\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1623, in _request
+    return await self._retry_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\Rajesh Yuvaraja\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1670, in _retry_request
+    return await self._request(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Rajesh Yuvaraja\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1623, in _request
+    return await self._retry_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\Rajesh Yuvaraja\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1670, in _retry_request
+    return await self._request(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Rajesh Yuvaraja\AppData\Local\Programs\Python\Python313\Lib\site-packages\openai\_base_client.py", line 1638, in _request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}

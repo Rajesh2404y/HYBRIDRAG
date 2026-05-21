@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+uploads/*
+!uploads/.gitkeep
+vector-store/*
+!vector-store/.gitkeep
+*.sqlite3
+*.db
+
